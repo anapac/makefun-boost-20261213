@@ -13,6 +13,7 @@ apart and submitted as each one lands.
 ## Posts
 
 - https://x.com/leo_thoomaz/status/2131947834169807234
+- https://x.com/leo_thoomaz/status/2131963478604988837
 
 ## How it runs
 
