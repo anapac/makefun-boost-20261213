@@ -1,21 +1,32 @@
-// Boost make.fun's newest posts on X — entry program, 12 Dec 2026 round.
-// Node 22, standard library only. Copies POSTS.json to the output directory
-// and exits 0. The entry is the X posts themselves, by @leo_thoomaz, each
-// quoting a different valid @makefunai pool post with make.fun / @makefunai
-// and a play code in its own words. Nothing this program writes is scored.
+// Entry program for today's make.fun Boost bounty round.
+// Reads the submitted X post list and copies it to the output
+// directory, unchanged in meaning, so scoring reads the same list.
 
-// Post 1 today quotes the token launch radar thread post (12 Dec).
-// Posts 2-4 will be added to POSTS.json one per hour, resubmitting the whole list.
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const botDir = process.env.MAKEFUN_BOT_DIR ?? ".";
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
-const source = join(botDir, "POSTS.json");
+const here = dirname(fileURLToPath(import.meta.url));
+const parsed = JSON.parse(readFileSync(join(here, "POSTS.json"), "utf8"));
 
-if (!existsSync(source)) {
-  throw new Error(`POSTS.json not found in ${botDir}`);
+if (!Array.isArray(parsed.posts)) {
+  throw new Error("POSTS.json needs a posts array");
 }
 
-mkdirSync(outputDir, { recursive: true });
-copyFileSync(source, join(outputDir, "POSTS.json"));
+const posts = parsed.posts.filter(
+  (url) => typeof url === "string" && url.includes("x.com/") && url.includes("/status/"),
+);
+
+if (posts.length === 0) {
+  throw new Error("POSTS.json lists no X status URL");
+}
+
+if (new Set(posts).size !== posts.length) {
+  throw new Error("POSTS.json lists a post twice");
+}
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(here, "out");
+mkdirSync(outDir, { recursive: true });
+const target = join(outDir, "POSTS.json");
+writeFileSync(target, JSON.stringify({ posts }, null, 2) + "\n");
+console.log(`entry lists ${posts.length} post(s); copied to ${target}`);

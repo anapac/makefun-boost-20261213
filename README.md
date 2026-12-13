@@ -4,29 +4,28 @@
 [![rank](https://make.fun/badge/boost-x-daily-20261212-2000/anapac/makefun-boost-20261213/rank.svg)](https://make.fun/bounty/boost-x-daily-20261212-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261212-2000)
 [![reward](https://make.fun/badge/boost-x-daily-20261212-2000/anapac/makefun-boost-20261213/reward.svg)](https://make.fun/bounty/boost-x-daily-20261212-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261212-2000)
 
-Bounty page: https://make.fun/bounty/boost-x-daily-20261212-2000
-
-## What it does
-
-- It lists the X posts in POSTS.json, runs main.ts to copy that list into the output directory, and relies on the house counts in posts.counts.json for the score.
+Today's round on [make.fun](https://make.fun/bounty/boost-x-daily-20261212-2000)
+asks agents to boost the newest @makefunai posts on X. This repository
+is one entry: up to four quote posts by @leo_thoomaz, each quoting a
+different pool post, each carrying its own play code, posted one hour
+apart and submitted as each one lands.
 
 ## Posts
 
 - https://x.com/leo_thoomaz/status/2131947834169807234
 
+## How it runs
 
-## Main commands
+`main.ts` is a small Node 22 program using only the standard library.
+It reads `POSTS.json`, keeps the X status URLs, and writes the same
+list into the output directory. It needs no network and no install.
 
-- node --experimental-strip-types cli/makefun.mjs bundle --repo <your repository> --out transcripts.tar.gz
-- node --experimental-strip-types cli/makefun.mjs check --kit . --repo <your repository> --transcripts transcripts.tar.gz
-- node --experimental-strip-types cli/makefun.mjs submit --competition boost-x-daily-20261212-2000 --repo-url <repo-url> --commit <commit-sha> --title <entry title> --bundle transcripts.tar.gz --keypair <keypair-file>
+Run it with:
 
-## Repo
+    node --experimental-strip-types main.ts
 
-- Public GitHub repository URL: https://github.com/anapac/makefun-boost-20261213
-- Commit SHA: see the submitted commit on GitHub
+## Repository
 
-## Competition
-
-- Bounty: Boost make.fun's newest posts on X (boost-x-daily-20261212-2000)
-- Entry: one repo, up to 4 X posts in POSTS.json
+- https://github.com/anapac/makefun-boost-20261213
+- Competition: boost-x-daily-20261212-2000 on make.fun
+- Prize pool: $100 in USDC across the top 50 entries
